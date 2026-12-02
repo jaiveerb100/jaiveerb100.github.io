@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proximity Sensor — Jaiveer Bagga</title>
+  <meta name="description" content="ECE 1100 Discovery Project: an Arduino proximity sensor that beeps faster as an object gets closer.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jaiveer <span>Bagga</span></a>
+      <ul>
+        <li><a class="link" href="index.html">Home</a></li>
+        <li><a class="link" href="about.html">About</a></li>
+        <li><a class="link active" href="projects.html">Projects</a></li>
+        <li><a class="link" href="goals.html">Goals</a></li>
+        <li><a class="link" href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">ECE 1100 · Discovery Project</span>
+      <h1 style="margin-top:20px">Proximity <em>Sensor</em></h1>
+      <p class="lede">An Arduino that beeps faster the closer something gets.</p>
+    </div>
+  </header>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+
+      <figure class="figure" style="margin-top:0">
+        <!-- Upload the phone video to this folder as proximity-sensor.mp4 -->
+        <video controls playsinline preload="metadata" style="width:100%; display:block; border-radius:2px; background:#15171b">
+          <source src="proximity-sensor.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <!-- If the file is too big for GitHub, upload the video to YouTube as Unlisted,
+             delete the <video> block above, and use this instead (swap in your video ID):
+        <div style="position:relative; aspect-ratio:16/9">
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Proximity sensor demo"
+                  style="position:absolute; inset:0; width:100%; height:100%; border:0"
+                  allowfullscreen></iframe>
+        </div>
+        -->
+        <figcaption>The sensor beeping faster as my hand moves closer.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>Where It Started</h3>
+        <p>My original idea was a robot that solves a Rubik's cube. I got part of the way there: a program that works out the solution, and a motor that turns when my laptop tells it to. But the more I thought through the rest, with six motors and a frame to hold the cube, the less it made sense for the time I had. So I dropped it and switched to something I could finish and understand from start to end: a proximity sensor.</p>
+
+        <h3>What It Does</h3>
+        <p>The proximity sensor tells you how close something is and warns you with a buzzer. When nothing is within about a meter, it stays silent. Once something comes inside that range, the buzzer starts beeping, and the closer the object gets, the faster the beeps come. Inside about 10 centimeters, the beeping turns into one steady tone. The light built into the Arduino blinks along with the buzzer, so you can see the warning as well as hear it.</p>
+
+        <h3>How It Works</h3>
+        <p>There are three parts: an ultrasonic distance sensor, an Arduino, and a buzzer. The sensor works like a bat. It sends out a burst of sound too high for people to hear, then waits for the echo. The longer the echo takes to come back, the farther away the object is. The Arduino measures that wait, turns it into a distance in centimeters, and decides how fast the buzzer should beep. The cutoffs, like how far it looks and how fast it beeps at each distance, are just numbers in the code. I can change them and get different behavior without touching any wiring.</p>
+
+        <h3>What Went Wrong</h3>
+        <p>Most of my trouble came from the hardware connection, not the code. At different points my computer would not detect my ESP32 and later my Arduino over USB. I had to work through cables, ports, and the computer's USB list to get the board connecting again. That taught me to check the physical connection before assuming my code was broken.</p>
+
+        <h3>The Result</h3>
+        <p>The finished sensor behaves the way I designed it to. With my hand far away it stays quiet. As I move my hand toward it, the beeps speed up until they turn into one steady tone, and moving my hand away quiets it again.</p>
+
+        <h3>Where It Could Be Used</h3>
+        <p>The same idea is in a lot of everyday products:</p>
+        <ul style="padding-left:22px; margin-top:10px">
+          <li>Parking and backup assist in cars</li>
+          <li>Touchless dispensers, like soap or hand sanitizer</li>
+          <li>Obstacle detection for robots</li>
+          <li>Doorway chimes that announce visitors</li>
+          <li>Measuring how full a tank is</li>
+        </ul>
+
+        <h3>Skills Gained</h3>
+        <p>Programming an Arduino, wiring a sensor and a buzzer on a breadboard, reading and using sensor data, and debugging hardware problems.</p>
+
+        <h3>Final Thoughts</h3>
+        <p>This project strengthened my knowledge of embedded systems and hardware. Wiring a sensor to a board, writing the code that reads it, and watching it respond to the real world showed me how the pieces fit together. It also made me interested in learning more about both.</p>
+      </div>
+
+      <p style="margin-top:48px"><a href="projects.html">&larr; Back to all projects</a></p>
+    </div>
+  </section>
+</body>
+</html>
